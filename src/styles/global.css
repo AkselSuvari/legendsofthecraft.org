@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Guarantee custom theme colors apply (red-dark, gold) */
+.bg-red-dark { background-color: #5c1010 !important; }
+.bg-red-dark-hover { background-color: #450a0a !important; }
+.text-red-dark { color: #5c1010 !important; }
+.text-gold { color: #c9a227 !important; }
+.text-gold-light { color: #e8d5a3 !important; }
+.text-gold-dark { color: #9a7b1a !important; }
+.bg-gold { background-color: #c9a227 !important; }
+.bg-gold-light { background-color: #e8d5a3 !important; }
+.border-gold { border-color: #c9a227 !important; }
+.border-gold\/20 { border-color: rgba(201, 162, 39, 0.2) !important; }
+.border-gold\/30 { border-color: rgba(201, 162, 39, 0.3) !important; }
+.hover\:bg-gold-light:hover { background-color: #e8d5a3 !important; }
+.hover\:text-gold-light:hover { color: #e8d5a3 !important; }
+.hover\:text-gold:hover { color: #c9a227 !important; }
+.hover\:border-gold:hover { border-color: #c9a227 !important; }
+.hover\:bg-red-dark-hover:hover { background-color: #450a0a !important; }
+.hover\:bg-gold\/10:hover { background-color: rgba(201, 162, 39, 0.1) !important; }
+
+/* Hero title – poster-style hierarchy + gilded effect (match reference) */
+.hero-title {
+  text-align: center;
+  line-height: 0.92;
+  letter-spacing: 0.08em;
+  margin: 0;
+  /* Gilded: near-white at top, rich gold at bottom */
+  background: linear-gradient(180deg, #fffef5 0%, #fff6d6 25%, #e8d3a3 60%, #c9a227 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* Strong embossed shadow + warm amber glow */
+  text-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.85),
+    0 2px 8px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(140, 90, 30, 0.4);
+}
+
+.hero-line {
+  display: block;
+}
+
+/* LEGENDS – Roman caps, slightly tighter spacing */
+.hero-line-1 {
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: clamp(38px, 7vw, 96px);
+  letter-spacing: 0.06em;
+}
+
+.hero-line-2 {
+  margin: 0.2em 0;
+}
+
+/* "of" – small elegant italic */
+.hero-of {
+  font-family: "EB Garamond", serif;
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 32px);
+  letter-spacing: 0.02em;
+}
+
+/* the CRAFT – same large style as LEGENDS, wider letter spacing */
+.hero-line-3 {
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: clamp(42px, 7.5vw, 104px);
+  letter-spacing: 0.14em;
+}

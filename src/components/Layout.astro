@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/config';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="min-h-screen flex flex-col bg-white">
+    <header class="bg-red-dark shadow-md">
+      <nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex min-h-16 flex-wrap items-center justify-between gap-4 py-3">
+          <a href="/" class="text-xl font-bold text-white hover:text-gold-light transition-colors shrink-0">
+            LEGENDS <em>of the</em> CRAFT
+          </a>
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+            <a
+              href="/"
+              class={`text-sm font-medium transition-colors ${currentPath === '/' ? 'text-gold' : 'text-white/90 hover:text-gold-light'}`}
+            >
+              Home
+            </a>
+            <a
+              href="/episodes"
+              class={`text-sm font-medium transition-colors ${currentPath.startsWith('/episodes') ? 'text-gold' : 'text-white/90 hover:text-gold-light'}`}
+            >
+              Episodes
+            </a>
+            <a
+              href="/contact"
+              class={`text-sm font-medium transition-colors ${currentPath === '/contact' ? 'text-gold' : 'text-white/90 hover:text-gold-light'}`}
+            >
+              Contact
+            </a>
+            <a
+              href={siteConfig.membershipUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-md bg-gold px-4 py-2 text-sm font-semibold text-red-dark hover:bg-gold-light transition-colors"
+            >
+              Membership
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="bg-red-dark border-t border-gold/20">
+      <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <div class="flex flex-col items-center justify-center gap-6 sm:flex-row sm:justify-center sm:gap-8">
+          <p class="text-sm text-white/80">
+            &copy; {new Date().getFullYear()} {siteConfig.siteName}. All rights reserved.
+          </p>
+          <div class="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-4" aria-label="Social media">
+              {siteConfig.social.x && (
+                <a href={siteConfig.social.x} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-gold-light transition-colors" aria-label="X (Twitter)">
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                </a>
+              )}
+              {siteConfig.social.facebook && (
+                <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-gold-light transition-colors" aria-label="Facebook">
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" />
+                  </svg>
+                </a>
+              )}
+              {siteConfig.social.instagram && (
+                <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-gold-light transition-colors" aria-label="Instagram">
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.067-.06-1.407-.06-4.123v-.08c0-2.643.012-2.987.06-4.043.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.993 2.013 9.337 2 12.315 2zm.072 14.5h.008c.782 0 1.293-.2 1.696-.473.406-.278.677-.637.844-1.123.166-.486.25-1.054.25-1.704 0-.65-.084-1.218-.25-1.704-.167-.486-.438-.845-.844-1.123-.403-.273-.914-.473-1.696-.473h-.008c-.782 0-1.293.2-1.696.473-.406.278-.677.637-.844 1.123-.166.486-.25 1.054-.25 1.704 0 .65.084 1.218.25 1.704.167.486.438.845.844 1.123.403.273.914.473 1.696.473zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7z" clip-rule="evenodd" />
+                  </svg>
+                </a>
+              )}
+              {siteConfig.social.youtube && (
+                <a href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-gold-light transition-colors" aria-label="YouTube">
+                  <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                  </svg>
+                </a>
+              )}
+            </div>
+            <div class="flex gap-6">
+              <a href="/" class="text-sm text-white/80 hover:text-gold-light transition-colors">Home</a>
+              <a href="/episodes" class="text-sm text-white/80 hover:text-gold-light transition-colors">Episodes</a>
+              <a href="/contact" class="text-sm text-white/80 hover:text-gold-light transition-colors">Contact</a>
+              <a href={siteConfig.membershipUrl} target="_blank" rel="noopener noreferrer" class="text-sm text-white/80 hover:text-gold-light transition-colors">Membership</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>

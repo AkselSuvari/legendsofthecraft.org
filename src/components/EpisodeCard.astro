@@ -1,0 +1,37 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  pubDate: Date;
+  description: string;
+  thumbnail?: string;
+}
+
+const { slug, title, pubDate, description, thumbnail } = Astro.props;
+const formattedDate = pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+const excerpt = description.length > 120 ? description.slice(0, 120) + '...' : description;
+---
+
+<a
+  href={`/episodes/${slug}`}
+  class="group block overflow-hidden rounded-lg border border-gold/30 bg-white shadow-sm transition hover:border-gold hover:shadow-md"
+>
+  <div class="aspect-video bg-stone-200 flex items-center justify-center">
+    {thumbnail ? (
+      <img src={thumbnail} alt={title} class="h-full w-full object-cover" />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-red-dark/10 to-gold/20">
+        <svg class="h-16 w-16 text-gold" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </div>
+    )}
+  </div>
+  <div class="p-4">
+    <p class="text-sm font-medium text-gold-dark">{formattedDate}</p>
+    <h2 class="mt-1 text-lg font-semibold text-red-dark group-hover:text-gold-dark transition-colors">
+      {title}
+    </h2>
+    <p class="mt-2 text-sm text-gray-600">{excerpt}</p>
+  </div>
+</a>

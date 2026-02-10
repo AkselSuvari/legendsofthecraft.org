@@ -1,0 +1,89 @@
+---
+import Layout from '../../components/Layout.astro';
+import MediaPlayer from '../../components/MediaPlayer.astro';
+import { siteConfig } from '../../data/config';
+import { getEpisodes } from '../../data/episodes';
+
+export async function getStaticPaths() {
+  const episodes = getEpisodes(); // newest first
+  return episodes.map((episode, index) => ({
+    params: { slug: episode.slug },
+    props: {
+      episode,
+      nextEpisode: index > 0 ? episodes[index - 1] : null, // newer (higher episode number)
+      prevEpisode: index < episodes.length - 1 ? episodes[index + 1] : null, // older (lower episode number)
+    },
+  }));
+}
+
+const { episode, nextEpisode, prevEpisode } = Astro.props;
+const formattedDate = new Date(episode.pubDate).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<Layout
+  title={`${episode.title} | ${siteConfig.siteName}`}
+  description={episode.description}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <a
+      href="/episodes"
+      class="mb-8 inline-block text-sm font-medium text-gold-dark hover:text-gold transition-colors"
+    >
+      ← Back to Episodes
+    </a>
+
+    <header class="mb-8">
+      <p class="text-sm font-medium text-gold-dark">{formattedDate}</p>
+      {episode.duration && (
+        <p class="text-sm text-gray-500">{episode.duration}</p>
+      )}
+      <h1 class="mt-2 text-3xl font-bold text-red-dark">{episode.title}</h1>
+      {episode.thumbnail && (
+        <img
+          src={episode.thumbnail}
+          alt={`${episode.title} thumbnail`}
+          class="mt-4 w-full max-w-2xl rounded-lg object-cover shadow-md"
+          width="800"
+          height="450"
+        />
+      )}
+    </header>
+
+    <div class="mb-2 flex justify-between text-sm">
+      {nextEpisode ? (
+        <a
+          href={`/episodes/${nextEpisode.slug}`}
+          class="font-medium text-gold-dark hover:text-gold transition-colors"
+        >
+          ← Next Episode
+        </a>
+      ) : (
+        <span />
+      )}
+      {prevEpisode ? (
+        <a
+          href={`/episodes/${prevEpisode.slug}`}
+          class="font-medium text-gold-dark hover:text-gold transition-colors"
+        >
+          Previous Episode →
+        </a>
+      ) : (
+        <span />
+      )}
+    </div>
+    <div class="mb-10">
+      <MediaPlayer audioUrl={episode.audioUrl} title={episode.title} />
+    </div>
+
+    {episode.showNotes && (
+      <div
+        class="max-w-none text-gray-700 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-red-dark [&_p]:mt-2 [&_a]:text-gold-dark [&_a]:underline hover:[&_a]:text-gold"
+        set:html={episode.showNotes}
+      />
+    )}
+  </article>
+</Layout>

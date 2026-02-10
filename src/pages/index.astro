@@ -1,0 +1,52 @@
+---
+import Layout from '../components/Layout.astro';
+import EpisodeCard from '../components/EpisodeCard.astro';
+import { siteConfig } from '../data/config';
+import { getEpisodes } from '../data/episodes';
+
+const episodes = getEpisodes().slice(0, 3);
+---
+
+<Layout title={`${siteConfig.siteName} | ${siteConfig.tagline}`} description={siteConfig.tagline}>
+  <section
+    class="relative min-h-[320px] bg-red-dark bg-cover bg-center py-20"
+    style={siteConfig.heroBannerUrl ? `background-image: url('${siteConfig.heroBannerUrl}');` : undefined}
+  >
+  </section>
+
+  <section class="py-16 bg-white">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-2xl font-bold text-red-dark">LEGENDS <em>of the</em> CRAFT</h2>
+      <p class="mt-4 text-lg text-gray-700 text-justify">
+        Legends of the Craft explores Science, Religion and Philosophy in search of the hidden wisdom of Nature. From historical tales of heroism and courage to great works of literature, no legend will go unexamined by Brothers Matias Cumsille and Aksel Suvari in their quest for Masonic inspiration. For too long the philosophy of the Craft has grown stagnant and stale. By resurrecting the ancient legends of our past and studying the masterpieces of the modern age we can determine the future course of Masonry as it endeavors to accomplish the Great Work!
+      </p>
+    </div>
+  </section>
+
+  {episodes.length > 0 && (
+    <section class="border-t border-gold/30 bg-stone-50 py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl font-bold text-red-dark">Recent Episodes</h2>
+        <div class="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {episodes.map((episode) => (
+            <EpisodeCard
+              slug={episode.slug}
+              title={episode.title}
+              pubDate={new Date(episode.pubDate)}
+              description={episode.description}
+              thumbnail={episode.thumbnail}
+            />
+          ))}
+        </div>
+        <div class="mt-10 text-center">
+          <a
+            href="/episodes"
+            class="text-gold-dark hover:text-gold font-semibold transition-colors"
+          >
+            View all episodes →
+          </a>
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>

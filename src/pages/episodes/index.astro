@@ -1,0 +1,30 @@
+---
+import Layout from '../../components/Layout.astro';
+import EpisodeCard from '../../components/EpisodeCard.astro';
+import { siteConfig } from '../../data/config';
+import { getEpisodes } from '../../data/episodes';
+
+const episodes = getEpisodes();
+---
+
+<Layout title={`Episodes | ${siteConfig.siteName}`} description="Browse all episodes of Legends of the Craft podcast.">
+  <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold text-red-dark">Episodes</h1>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      {episodes.map((episode) => (
+        <EpisodeCard
+          slug={episode.slug}
+          title={episode.title}
+          pubDate={new Date(episode.pubDate)}
+          description={episode.description}
+          thumbnail={episode.thumbnail}
+        />
+      ))}
+    </div>
+
+    {episodes.length === 0 && (
+      <p class="mt-12 text-center text-gray-600">No episodes yet. Check back soon!</p>
+    )}
+  </div>
+</Layout>
